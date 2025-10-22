@@ -1,0 +1,379 @@
+!RENOMEAR SW
+en
+conf t
+hostname SW
+
+!vlans
+en
+conf t
+vlan 10
+name RH
+exit
+vlan 20
+name TI
+exit
+vlan 30
+name COM
+exit
+vlan 40
+name ENG
+end
+wr
+!
+
+!spanning tree | vlan 10
+en
+conf t 
+spanning-tree vlan 10 root primary
+end
+wr
+!
+!vlan 20
+en
+conf t 
+spanning-tree vlan 20 root primary
+end
+wr
+!
+!vlan 30
+en
+conf t 
+spanning-tree vlan 30 root primary
+end
+wr
+!
+!vlan 40
+en
+conf t 
+spanning-tree vlan 40 root primary
+end
+wr
+!
+
+!
+en 
+conf t 
+int range fa0/4-7
+switchport mo access
+switchport access vlan 10
+end
+sh vlan
+!
+wr
+!
+en 
+conf t 
+int range fa0/4-7
+switchport mo access
+switchport access vlan 20
+end
+sh vlan
+!
+wr
+!
+en 
+conf t 
+int range fa0/4-7
+switchport mo access
+switchport access vlan 30
+end
+sh vlan
+!
+wr
+!
+en 
+conf t 
+int range fa0/4-7
+switchport mo access
+switchport access vlan 40
+end
+sh vlan
+!
+wr
+!
+
+!ativar trunk
+en
+conf t 
+int range fa0/1-3
+switchport mo trunk
+switchport trunk allowed vlan all
+end
+sh vlan
+!
+wr
+!
+!MLS0 
+en 
+conf t 
+int vlan 10
+ip address 192.168.1.2 255.255.255.224
+no sh
+int vlan 20
+ip address 192.168.1.34 255.255.255.224
+no sh
+exit
+int vlan 30 
+ip address 192.168.1.66 255.255.255.224
+no sh
+exit
+int vlan 40
+ip address 192.168.1.98 255.255.255.224
+no sh
+exit
+end
+wr
+!
+!MLS1
+en 
+conf t 
+int vlan 10
+ip address 192.168.1.3 255.255.255.224
+no sh
+int vlan 20
+ip address 192.168.1.35 255.255.255.224
+no sh
+exit
+int vlan 30 
+ip address 192.168.1.67 255.255.255.224
+no sh
+exit
+int vlan 40
+ip address 192.168.1.99 255.255.255.224
+no sh
+exit
+end
+wr
+!
+
+!MLS1
+en
+conf t
+int range f0/1-2
+sw trunk encapsulation dot1q
+sw mode trunk
+sw trunk allowed vlan all
+no sh
+end
+conf t 
+int port-channel 1
+int fa0/1
+channel-group 1 mo on
+no sh
+end
+conf t 
+int port-channel 1
+int fa0/2
+channel-group 1 mo on
+no sh
+end
+wr
+!
+!SW4
+en
+conf t
+int range f0/8-9
+sw mode trunk
+sw trunk allowed vlan all
+no shut
+end
+!
+conf t 
+int port-channel 1
+int fa0/8
+channel-group 1 mo on
+no sh
+end
+conf t
+int port-channel 1
+int fa0/9
+channel-group 1 mo on
+no sh
+end
+wr
+!
+
+!MLS0
+en
+conf t
+int range fa0/1-2
+sw trunk encapsulation dot1q
+sw mode trunk
+sw trunk allowed vlan all
+no sh
+end
+conf t 
+int port-channel 1
+int fa0/1
+channel-group 1 mo on
+no sh
+end
+conf t 
+int port-channel 1
+int fa0/2
+channel-group 1 mo on
+no sh
+end
+en
+conf t
+int range fa0/3-4
+sw trunk encapsulation dot1q
+sw mode trunk
+sw trunk allowed vlan all
+no sh
+end
+conf t 
+int port-channel 2
+int fa0/3
+channel-group 2 mo on
+no sh
+end
+conf t 
+int port-channel 2
+int fa0/4
+channel-group 2 mo on
+no sh
+end
+!
+
+!SW1 e SW2
+en
+conf t
+int range fa0/8-9
+sw mode trunk
+sw trunk allowed vlan all
+no shut
+end
+!
+conf t 
+int port-channel 1
+int fa0/8
+channel-group 1 mo on
+no sh
+end
+conf t
+int port-channel 1
+int fa0/9
+channel-group 1 mo on
+no sh
+end
+wr
+!
+!MLS0
+en
+conf t 
+router rip
+version 2
+network 192.168.1.0
+network 192.168.1.32
+network 192.168.1.64
+network 192.168.1.96
+network 192.168.254.1
+no auto-summary
+!
+end
+wr
+!
+en
+conf t
+router eigrp 100
+network 192.168.1.0 0.0.0.31
+network 192.168.1.32 0.0.0.31
+network 192.168.1.64 0.0.0.31
+network 192.168.1.96 0.0.0.31
+network 192.168.254.0 0.0.0.255
+no auto-summary
+end
+wr
+!
+
+!MLS0(1)
+en 
+conf t 
+int vlan 10
+ip address 192.168.1.130 255.255.255.224
+no sh
+int vlan 20
+ip address 192.168.1.162 255.255.255.224
+no sh
+exit
+int vlan 30 
+ip address 192.168.1.194 255.255.255.224
+no sh
+exit
+int vlan 40
+ip address 192.168.1.226 255.255.255.224
+no sh
+exit
+end
+wr
+!
+!MLS1(1)
+en 
+conf t 
+int vlan 10
+ip address 192.168.1.131 255.255.255.224
+no sh
+int vlan 20
+ip address 192.168.1.163 255.255.255.224
+no sh
+exit
+int vlan 30 
+ip address 192.168.1.195 255.255.255.224
+no sh
+exit
+int vlan 40
+ip address 192.168.1.227 255.255.255.224
+no sh
+exit
+end
+wr
+!
+!MLS0
+en
+conf t 
+int fa0/24
+no switchport
+ip address 192.168.254.1 255.255.255.0
+no sh
+end
+wr
+!
+
+!MLS0(1)
+en
+conf t 
+int fa0/24
+no switchport
+ip address 192.168.253.1 255.255.255.0
+no sh
+end
+wr
+!
+en
+conf t 
+router rip
+version 2
+network 192.168.1.128
+network 192.168.1.160
+network 192.168.1.192
+network 192.168.1.224
+network 192.168.253.1
+no auto-summary
+!
+end
+wr
+!
+!MLS0(1)
+en
+conf t
+router eigrp 100
+network 192.168.1.128 0.0.0.31
+network 192.168.1.160 0.0.0.31
+network 192.168.1.192 0.0.0.31
+network 192.168.1.224 0.0.0.31
+network 192.168.253.1 0.0.0.255
+no auto-summary
+end
+wr
+!

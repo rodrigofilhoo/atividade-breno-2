@@ -1,0 +1,49 @@
+en
+conf t
+int g0/0/0
+ip add 10.0.12.4 255.255.255.0
+exit
+int g0/0/1
+ip add 10.0.13.4 255.255.255.0
+exit
+int g0/0/2
+ip add 10.0.14.4 255.255.255.0
+exit
+int lo 1
+ip add 192.168.1.1 255.255.255.0
+end
+sh ip int br
+!
+
+conf t
+router rip
+version 2
+no auto-summary
+net 10.0.13.0
+net 10.0.32.0
+net 10.0.34.0
+net 192.168.3.0
+end
+do sh ip protocols
+!
+
+
+!configurando o EIGRP 
+en
+conf t
+router eigrp 1
+network 10.0.12.0 255.255.255.0
+network 10.0.13.0 255.255.255.0
+network 10.0.14.0 255.255.255.0
+network 10.0.23.0 255.255.255.0
+network 10.0.24.0 255.255.255.0
+network 10.0.34.0 255.255.255.0
+network 10.0.45.0 255.255.255.0
+network 192.168.1.0 255.255.255.0
+network 192.168.2.0 255.255.255.0
+network 192.168.3.0 255.255.255.0
+network 192.168.4.0 255.255.255.0
+no auto-summary
+end
+sh ip route eigrp
+!
